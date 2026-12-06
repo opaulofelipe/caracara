@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101b29">
+  <title>Cara a Cara — História</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="game">
+    <aside class="sidebar" aria-label="Seu personagem">
+      <header class="brand"><span class="eyebrow">EDIÇÃO HISTÓRICA</span><h1>Cara a Cara<span>.</span></h1></header>
+      <section class="player" aria-label="Sorteador">
+        <p class="section-label">SEU PERSONAGEM</p>
+        <div class="secret" id="secret" aria-live="polite">
+          <div class="secret-placeholder"><span class="question">?</span><span id="placeholder-text">Sorteie uma carta</span></div>
+          <img id="secret-image" alt="" hidden>
+          <span id="secret-name" class="secret-name" hidden></span>
+        </div>
+        <button class="primary" id="draw" type="button">Sortear personagem</button>
+        <button class="secondary" id="visibility" type="button" disabled>Ocultar personagem</button>
+      </section>
+      <footer class="sidebar-footer">
+        <button class="reset" id="reset-board" type="button">Reabrir cartas</button>
+        <button class="reset" id="new-game" type="button">Nova partida</button>
+        <p class="hint">Faça perguntas de sim ou não. Vire as cartas que deseja eliminar.</p>
+        <a class="credits" href="#creditos" id="show-credits">Créditos das imagens</a>
+      </footer>
+    </aside>
+    <section class="board" aria-label="Tabuleiro de personalidades">
+      <header class="board-header">
+        <div><h2>Quem é?</h2><p class="board-hint">Toque em uma carta para virar ou desvirar.</p></div>
+        <div class="counter" aria-live="polite"><strong id="remaining">32</strong><span> / 32 restantes</span></div>
+      </header>
+      <div id="cards" class="cards" aria-label="32 cartas históricas"></div>
+    </section>
+  </main>
+  <div class="rotate-notice"><span aria-hidden="true">↻</span><strong>Vire o celular</strong><p>O tabuleiro foi projetado para jogar na horizontal.</p></div>
+  <dialog id="creditos" aria-labelledby="credits-title"><header><h2 id="credits-title">Créditos das imagens</h2><button id="close-credits" type="button" aria-label="Fechar">×</button></header><p>Fotografias, pinturas e bustos provenientes do Wikimedia Commons. Clique em um nome para consultar a autoria e a licença da imagem original.</p><div id="credit-list"></div></dialog>
+  <noscript>Ative o JavaScript para jogar.</noscript>
+</body>
+</html>
