@@ -5,3 +5,31 @@
 @media(orientation:portrait) and (max-width:850px){.game{visibility:hidden}.rotate-notice{display:flex;position:fixed;inset:0;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:12px;padding:30px;background:var(--bg)}.rotate-notice span{font-size:56px;color:var(--gold)}.rotate-notice strong{font-size:25px}.rotate-notice p{color:var(--muted);max-width:260px}}
 @media(prefers-reduced-motion:reduce){.card-inner{transition:none}}
 dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(680px,90vw);max-height:85dvh;padding:18px;overflow:auto}dialog::backdrop{background:#0009}dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}dialog header button{background:none;border:none;color:var(--ink);font-size:25px}dialog p{font-size:14px;color:var(--muted);margin-bottom:12px}#credit-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}#credit-list a{color:var(--gold);font-size:12px}
+
+/* Compact landscape layout: preserve the desktop design and all 32 cards. */
+@media (orientation:landscape) and (max-height:520px) and (max-width:1100px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .sidebar{padding:5px 6px;gap:4px}
+  .eyebrow,.section-label{font-size:8px;letter-spacing:.1em}
+  .brand h1{font-size:clamp(15px,2.1vw,22px);margin-top:1px}
+  .player,.sidebar-footer{gap:3px}
+  .secret{min-height:44px;max-height:none}
+  .secret-name{font-size:clamp(9px,1.2vw,11px);padding:6px 2px 3px}
+  .primary,.secondary,.reset{min-height:22px;padding:3px 2px;font-size:clamp(8px,1.1vw,10px)}
+  .credits{font-size:8px;line-height:1.15}
+  .board{padding:4px 5px;gap:4px}
+  .board-header{gap:5px;min-height:0}
+  .board-header>div:first-child{display:flex;align-items:baseline;gap:6px;min-width:0}
+  .board-header h2{font-size:15px;white-space:nowrap}
+  .board-hint{font-size:8px;line-height:1.1;margin:0}
+  .counter{font-size:9px;padding:2px 6px}
+  .cards{gap:3px}
+  .name{font-size:clamp(8px,1.12vw,10px);line-height:1.05;min-height:2.1em;padding:1px 2px}
+  .face{border-radius:5px}
+}
+@media (orientation:landscape) and (max-height:310px) and (max-width:1100px){
+  .sidebar{gap:3px;padding:4px 5px}
+  .primary,.secondary,.reset{min-height:20px}
+  .board{gap:3px;padding:3px 4px}
+  .name{font-size:clamp(7.5px,1.05vw,9px);padding:1px}
+}
