@@ -63,3 +63,13 @@ body:not(.online-active) .online-only,body:not(.local-active) .local-only{displa
 @keyframes result-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
 @media(max-height:450px){.result-content{padding:15px 25px;gap:6px}.result-symbol{width:48px;height:48px;font-size:30px}#result-title{font-size:30px}#result-rematch{min-height:32px;margin-top:5px}}
 @media(prefers-reduced-motion:reduce){.result-symbol,#result-confetti i{animation:none!important}}
+
+/* 16 cards: eight columns and two rows for landscape screens. */
+.cards{grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+#turn-clock{flex:none;min-width:5ch;font-size:clamp(20px,3.1vw,42px);font-weight:850;letter-spacing:-.04em;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums;text-align:center}
+#turn-clock.urgent{color:#ff9696}
+#turn-progress{height:4px;flex:none;border-radius:5px;background:#273a4f;overflow:hidden;position:relative}
+#turn-progress::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--remaining,100%);background:var(--gold);border-radius:inherit;transition:width .22s linear}
+#turn-progress.urgent::before{background:#ff9696}
+.online-turn h2{font-size:clamp(14px,1.65vw,27px)}
+@media(orientation:landscape) and (max-height:520px){#turn-clock{font-size:clamp(17px,2.6vw,25px)}#turn-progress{height:3px}.online-turn h2{font-size:clamp(10px,1.7vw,14px)!important;line-height:1.15}.board-header{gap:5px}}
