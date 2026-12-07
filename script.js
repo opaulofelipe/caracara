@@ -39,7 +39,7 @@ const women = [
 ];
 const people = men.flatMap((m,i)=> i%2===0?[m,women[i]]:[women[i],m]).map(([name,path,file,position,original],id)=>({id,name,path,file,position:position||'50% 25%',original}));
 const $ = id=>document.getElementById(id);
-const KEY='cara-a-cara-historia-v1';
+let KEY='cara-a-cara-historia-v1';
 let state={chosen:null,hidden:false,flipped:[]};
 try {
  const saved=JSON.parse(localStorage.getItem(KEY));
