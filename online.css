@@ -40,3 +40,26 @@ body:not(.online-active) .online-only,body:not(.local-active) .local-only{displa
  .online-active .sidebar-footer .credits{font-size:7px}.online-active .sidebar-footer{gap:2px}
  .online-active .brand h1{font-size:clamp(13px,2vw,20px)}
 }
+
+/* Result overlay: a single animation for the winning or losing player. */
+#result-dialog{width:min(440px,92vw);padding:0;text-align:center;overflow:hidden;border-radius:20px;isolation:isolate;box-shadow:0 24px 100px #0009}
+#result-dialog::backdrop{background:#050a13d9}
+.result-content{position:relative;z-index:1;padding:clamp(22px,5vw,40px);display:grid;justify-items:center;gap:10px}
+#result-close{position:absolute;top:8px;right:12px;color:var(--muted);background:none;border:0;font-size:25px;line-height:1;padding:6px;z-index:2}
+.result-symbol{display:grid;place-items:center;width:76px;height:76px;font-size:48px;line-height:1;border:1px solid currentColor;border-radius:50%;margin:0 auto 4px}
+.victory .result-symbol{color:var(--gold);background:#f2c87918;animation:result-pop .55s cubic-bezier(.2,1.6,.4,1)}
+.defeat .result-symbol{color:#ff9a9a;background:#ff9a9a12;animation:result-shake .55s ease}
+#result-title{font-size:clamp(28px,5vw,42px);line-height:1;letter-spacing:-.05em}
+.victory #result-title{color:var(--gold)}
+.defeat #result-title{color:#ff9a9a}
+#result-caption{color:var(--muted);font-size:12px;margin:4px 0 0}
+#result-person{font-size:clamp(16px,3vw,23px);font-weight:800;color:var(--ink);margin:0}
+#result-rematch{margin-top:10px;width:100%;min-height:40px;font-size:14px}
+#result-confetti{position:absolute;z-index:0;inset:0;pointer-events:none;overflow:hidden}
+#result-confetti i{position:absolute;left:var(--x);top:-14px;width:8px;height:13px;border-radius:2px;opacity:0;animation:confetti-drop var(--duration) var(--delay) ease-out forwards}
+#result-confetti i:nth-child(3n){width:7px;height:7px;border-radius:50%}
+@keyframes confetti-drop{0%{opacity:1;transform:translate(0,-10px) rotate(0)}90%{opacity:.95}100%{opacity:0;transform:translate(var(--drift),450px) rotate(var(--spin))}}
+@keyframes result-pop{0%{transform:scale(.25);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes result-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+@media(max-height:450px){.result-content{padding:15px 25px;gap:6px}.result-symbol{width:48px;height:48px;font-size:30px}#result-title{font-size:30px}#result-rematch{min-height:32px;margin-top:5px}}
+@media(prefers-reduced-motion:reduce){.result-symbol,#result-confetti i{animation:none!important}}
