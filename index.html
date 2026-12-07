@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#101b29">
   <title>Cara a Cara — História</title>
   <link rel="stylesheet" href="style.css?v=3">
-  <link rel="stylesheet" href="online.css?v=1">
+  <link rel="stylesheet" href="online.css?v=2">
   <script src="script.js?v=3" defer></script>
-  <script src="online.js?v=1" defer></script>
+  <script src="online-live.js?v=1" defer></script>
 </head>
 <body>
   <section id="online-lobby" class="online-lobby" aria-label="Lobby">
@@ -34,7 +34,7 @@
         <button class="reset" id="reset-board" type="button">Reabrir cartas</button>
         <button class="reset online-only" id="online-leave" type="button">Sair da sala</button>
         <button class="reset" id="new-game" type="button">Nova partida</button>
-        <p class="hint">Faça perguntas de sim ou não. Vire as cartas que deseja eliminar.</p>
+        <p class="hint local-only">Vire as cartas que deseja eliminar.</p>
         <a class="credits" href="#creditos" id="show-credits">Créditos das imagens</a>
       </footer>
     </aside>
@@ -48,7 +48,8 @@
   </main>
   <div class="rotate-notice"><span aria-hidden="true">↻</span><strong>Vire o celular</strong><p>O tabuleiro foi projetado para jogar na horizontal.</p></div>
   <dialog id="creditos" aria-labelledby="credits-title"><header><h2 id="credits-title">Créditos das imagens</h2><button id="close-credits" type="button" aria-label="Fechar">×</button></header><p>Fotografias, pinturas e bustos provenientes do Wikimedia Commons. Clique em um nome para consultar a autoria e a licença da imagem original.</p><div id="credit-list"></div></dialog>
-  <dialog id="online-dialog" aria-labelledby="online-dialog-title"><header><h2 id="online-dialog-title">Sua vez</h2><button id="online-close" type="button" aria-label="Fechar">×</button></header><div id="ask-section" class="online-form"><label for="online-question">Pergunta de sim ou não</label><textarea id="online-question" maxlength="160" rows="2" placeholder="Ex.: É uma mulher?"></textarea><button id="online-send" class="primary" type="button">Enviar pergunta</button><label for="online-guess">Ou chute o personagem</label><select id="online-guess"><option value="">Escolher personagem</option></select><button id="online-submit-guess" class="secondary" type="button">Confirmar chute</button></div><div id="answer-section" class="online-form" hidden><p id="online-question-label"></p><div class="answer-row"><button class="primary" type="button" data-answer="Sim">Sim</button><button class="secondary" type="button" data-answer="Não">Não</button><button class="secondary" type="button" data-answer="Não sei">Não sei</button></div></div><p id="online-modal-error" class="online-error" role="alert" hidden></p></dialog>
+  <dialog id="online-dialog" aria-labelledby="online-dialog-title"><header><h2 id="online-dialog-title">Chutar personagem</h2><button id="online-close" type="button" aria-label="Fechar">×</button></header><div class="online-form"><label for="online-guess">Personagem do adversário</label><select id="online-guess"><option value="">Escolher personagem</option></select><button id="online-submit-guess" class="primary" type="button">Confirmar chute</button></div><p id="online-modal-error" class="online-error" role="alert" hidden></p></dialog>
+  <dialog id="result-dialog" aria-labelledby="result-title"><div id="result-confetti" aria-hidden="true"></div><button id="result-close" type="button" aria-label="Fechar">×</button><div class="result-content"><span class="result-symbol" id="result-symbol" aria-hidden="true"></span><h2 id="result-title"></h2><p id="result-caption"></p><strong id="result-person"></strong><button id="result-rematch" type="button" class="primary">Jogar novamente</button></div></dialog>
   <noscript>Ative o JavaScript para jogar.</noscript>
 </body>
 </html>
