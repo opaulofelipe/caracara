@@ -11,7 +11,7 @@ const roomRef=(c=code)=>api.doc(db,'caraCaraRooms',c);
 const secretRef=(c=code)=>api.doc(db,'caraCaraRooms',c,'secrets',uid);
 const other=r=>r.ids.find(id=>id!==uid);
 const rnd=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>alphabet[n%alphabet.length]).join('');
-const message=(s='')=>{el('online-error').textContent=s;el('online-error').hidden=!s;el('online-board-error').textContent=s;el('online-board-error').hidden=!s};
+const message=(s='')=>{el('online-error').textContent=s;el('online-error').hidden=!s;el('online-board-error').textContent=s;el('online-board-error').hidden=!s;el('online-modal-error').textContent=s;el('online-modal-error').hidden=!s};
 function error(e){console.error(e);message(e.code==='permission-denied'?'Acesso negado. Confira se as regras do Firebase foram publicadas.':e.code==='unavailable'?'Sem conexão. Tente novamente.':e.message||'Não foi possível concluir.')}
 async function connect(){
  if(!connection)connection=(async()=>{
@@ -61,10 +61,11 @@ function openActions(){if(!room||!live||busy)return;const mine=room.turn===uid;e
 function render(){
  const inBoard=!!room&&room.phase!=='lobby';document.body.classList.toggle('online-active',inBoard);document.body.classList.toggle('local-active',localMode);
  lobby.hidden=inBoard||localMode;form.hidden=!!code;waiting.hidden=!code;el('room-code').textContent=code;el('room-players').textContent=room?Object.values(room.players).join('  ·  ')+'  ('+room.ids.length+'/2)':'Conectando…';
- el('create-room').disabled=busy;el('join-room').disabled=busy;el('leave-wait').disabled=busy;el('copy-room').disabled=!code;
+ el('create-room').disabled=busy;el('join-room').disabled=busy;el('leave-wait').disabled=busy;el('copy-room').disabled=!code;el('local-play').disabled=busy;
  if(!inBoard)return;
  const r=room,mine=r.turn===uid,op=r.players[other(r)]||'Oponente';
- el('online-room-label').textContent='Sala '+code;el('online-leave').disabled=busy;el('online-round').textContent='Rodada '+r.round+' · '+op;
+ for(const b of modal.querySelectorAll('button:not(#online-close)'))b.disabled=busy||!live;
+ el('online-room-label').textContent='Sala '+code;el('online-leave').disabled=busy||!live;el('online-round').textContent='Rodada '+r.round+' · '+op;
  let line='',detail='',label='',enabled=false;
  if(r.phase==='setup'){line=r.ready[uid]?'Aguardando '+op:'Sorteie seu personagem';detail=Object.keys(r.ready).length+'/2 prontos'}
  if(r.phase==='playing'){line=mine?'Sua vez':'Vez de '+op;detail=r.answer?r.question+' — '+r.answer:'';if(mine){label='Perguntar / chutar';enabled=true}}
