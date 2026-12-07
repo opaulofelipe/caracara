@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#101b29">
   <title>Cara a Cara — História</title>
   <link rel="stylesheet" href="style.css?v=3">
-  <link rel="stylesheet" href="online.css?v=2">
-  <script src="script.js?v=3" defer></script>
-  <script src="online-live.js?v=1" defer></script>
+  <link rel="stylesheet" href="online.css?v=3">
+  <script src="board16.js?v=1" defer></script>
+  <script src="online-timed.js?v=1" defer></script>
 </head>
 <body>
   <section id="online-lobby" class="online-lobby" aria-label="Lobby">
@@ -40,10 +40,11 @@
     </aside>
     <section class="board" aria-label="Tabuleiro de personalidades">
       <header class="board-header">
-        <div class="local-only"><h2>Quem é?</h2><p class="board-hint">Toque em uma carta para virar ou desvirar.</p></div><div class="online-only online-turn"><h2 id="online-status" aria-live="polite">Conectando…</h2><p id="online-detail" class="board-hint"></p><p id="online-board-error" class="online-error" role="alert" hidden></p></div><button id="online-action" type="button" class="primary online-only" hidden>Aguarde</button>
-        <div class="counter" aria-live="polite"><strong id="remaining">32</strong><span> / 32 restantes</span></div>
+        <div class="local-only"><h2>Quem é?</h2><p class="board-hint">Toque em uma carta para virar ou desvirar.</p></div><div class="online-only online-turn"><h2 id="online-status" aria-live="polite">Conectando…</h2><p id="online-detail" class="board-hint"></p><p id="online-board-error" class="online-error" role="alert" hidden></p></div><div id="turn-clock" role="timer" aria-label="Tempo restante" hidden>01:00</div><button id="online-action" type="button" class="primary online-only" hidden>Aguarde</button>
+        <div class="counter" aria-live="polite"><strong id="remaining">16</strong><span> / 16 restantes</span></div>
       </header>
-      <div id="cards" class="cards" aria-label="32 cartas históricas"></div>
+      <div id="turn-progress" aria-hidden="true" hidden></div>
+      <div id="cards" class="cards" aria-label="16 cartas históricas"></div>
     </section>
   </main>
   <div class="rotate-notice"><span aria-hidden="true">↻</span><strong>Vire o celular</strong><p>O tabuleiro foi projetado para jogar na horizontal.</p></div>
